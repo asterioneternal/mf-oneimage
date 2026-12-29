@@ -300,25 +300,31 @@ def scene(cv):
                 cv.blend(int(x0 + s * 2), int(y0 + s * 7), STUFF, 0.85)
                 cv.blend(int(x0 + s * 2) + 2, int(y0 + s * 7), STUFF, 0.7)
 
-    def claws(cx, cy, ln, ang, col=(150, 116, 62), hi=(180, 148, 92)):
-        """Three parallel gouges, slightly curved."""
+    def claws(cx, cy, ln, ang, col=(96, 68, 34), hi=(160, 128, 74)):
+        """Three parallel gouges, slightly curved - deep and unmistakable."""
         dx, dy = math.cos(ang), math.sin(ang)
         px, py = -dy, dx
         for k in (-1, 0, 1):
-            ox, oy = px * k * 16, py * k * 16
-            for s in range(int(ln / 5)):
-                t = s / 5
-                x = cx + ox + dx * t * 5 + px * 6 * math.sin(t / 4)
-                y = cy + oy + dy * t * 5 + py * 6 * math.sin(t / 4)
-                cv.blend(int(x), int(y), col, 0.9)
-                cv.blend(int(x) + 2, int(y), col, 0.85)
-                cv.blend(int(x) - 1, int(y) + 2, hi, 0.5)
+            ox, oy = px * k * 22, py * k * 22
+            for s in range(int(ln / 4)):
+                t = s / 4
+                x = cx + ox + dx * t * 4 + px * 8 * math.sin(t / 4)
+                y = cy + oy + dy * t * 4 + py * 8 * math.sin(t / 4)
+                for w in range(-5, 6):
+                    cv.blend(int(x) + w, int(y), col, 0.95)
+                cv.blend(int(x) - 1, int(y) + 4, hi, 0.5)
+                # little pulled-thread nicks at the end of each gouge
+        for k in (-1, 0, 1):
+            ex = cx + px * k * 22 + dx * ln
+            ey = cy + py * k * 22 + dy * ln
+            for s in range(3):
+                cv.blend(int(ex + s * 3), int(ey + s * 6), (200, 168, 108), 0.85)
 
-    # 1) cat-shaped dent pressed into the left seat cushion
-    dn = (182, 132, 58)         # dent shade
-    dd = (166, 116, 50)         # deepest shade
-    cv.ellipse(1300, 782, 150, 50, dn)                       # body pressed in
-    cv.ellipse(1300, 784, 100, 32, dd)                       # deeper middle
+    # 1) cat-shaped dent pressed into the left seat cushion (readable silhouette)
+    dn = (168, 118, 46)         # dent shade
+    dd = (148, 100, 38)         # deepest shade
+    cv.ellipse(1300, 782, 160, 54, dn)                       # body pressed in
+    cv.ellipse(1300, 784, 110, 34, dd)                       # deeper middle
     cv.ellipse(1150, 736, 52, 40, dn)                        # head dent
     cv.ellipse(1150, 740, 30, 24, dd)
     cv.poly([(1108, 716), (1122, 682), (1138, 712)], dn)     # ear dent L
@@ -342,9 +348,12 @@ def scene(cv):
     hole(1868, 600, 34)              # arm chewed open
     hole(1390, 795, 30)              # left cushion rip
 
-    # 3) triple claw gouges on the backrest and right cushion
-    claws(1520, 520, 120, 0.5)
-    claws(1750, 700, 110, -0.4)
+    # 3) triple claw gouges - big, bold, raking, on clean backrest panel
+    def claws_big(cx, cy, ang, gap=34, wln=240):
+        for k in (-1, 0, 1):
+            claws(cx + (-math.sin(ang)) * k * gap, cy + math.cos(ang) * k * gap, wln, ang)
+    claws_big(1260, 490, 0.42)
+    claws(1770, 700, 190, -0.4)
 
     # 4) fur everywhere
     spots = [(1160, 700), (1300, 660), (1560, 700), (1650, 660), (1420, 520), (1620, 420),
@@ -458,22 +467,24 @@ def scene(cv):
     # second tuft stuck to its raised paw - contact evidence it pretends not to see
     cv.tuft(BX + 168, BY - 596, 30, -1.2, FUR, 4)
 
-    # --- whistling-innocent music notes floating above its head ---
-    for (nx, ny, s) in ((HX + 235, HY - 210, 1.0), (HX + 320, HY - 290, 1.15), (HX + 395, HY - 165, 0.9)):
+    # --- whistling-innocent music notes floating over the EMPTY wall above its head ---
+    for (nx, ny, s) in ((HX - 320, HY - 250, 1.3), (HX - 195, HY - 340, 1.5), (HX - 80, HY - 290, 1.2)):
         cv.ellipse(nx - 18 * s, ny + 26 * s, 20 * s, 14 * s, (96, 86, 96))
         cv.rect(nx, ny - 34 * s, nx + 6 * s, ny + 26 * s, (96, 86, 96))
         cv.poly([(nx + 6 * s, ny - 34 * s), (nx + 40 * s, ny - 52 * s), (nx + 40 * s, ny - 30 * s), (nx + 6 * s, ny - 16 * s)], (96, 86, 96))
-    # eighth-note pair (beamed) nearer the ear
-    cv.ellipse(HX + 210, HY - 320, 16, 11, (110, 100, 110))
-    cv.ellipse(HX + 280, HY - 350, 16, 11, (110, 100, 110))
-    cv.poly([(HX + 222, HY - 324), (HX + 292, HY - 354), (HX + 292, HY - 338), (HX + 222, HY - 308)], (110, 100, 110))
+    # eighth-note pair (beamed), still over open wall
+    cv.ellipse(HX - 420, HY - 130, 24, 17, (110, 100, 110))
+    cv.ellipse(HX - 330, HY - 175, 24, 17, (110, 100, 110))
+    cv.poly([(HX - 402, HY - 136), (HX - 306, HY - 181), (HX - 306, HY - 159), (HX - 402, HY - 114)], (110, 100, 110))
 
     # --- fluff trail of stuffing leading from the sofa straight to its paws ---
-    trail = ((958, 1012), (905, 1046), (848, 1070), (795, 1040), (742, 1068), (700, 1042), (668, 1076))
+    trail = ((958, 1012), (905, 1046), (848, 1070), (795, 1040), (742, 1068), (700, 1042), (668, 1076),
+             (725, 1108), (785, 1146), (860, 1180))
     for i, (tx, ty) in enumerate(trail):
-        r = 9 + (i % 3) * 4
+        r = 13 + (i % 3) * 5
         cv.ellipse(tx, ty, r, r - 3, STUFF)
         cv.ellipse(tx + r // 3, ty - r // 3, r // 2, r // 2 - 2, (228, 220, 204))
+        cv.blend(tx + 6, ty + 5, (206, 196, 178), 0.9)
 
     # soft shadows
     cv.shadow(BX - 10, BY + 14, 260, 42, 0.30)
