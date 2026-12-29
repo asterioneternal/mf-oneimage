@@ -248,6 +248,13 @@ def scene(cv):
     cv.rect(SX1 - 230, 948, SX1 - 190, 1000, (122, 84, 52))
 
     # ---- THE EVIDENCE ----
+    # ginger fur smear wiped across the right backrest panel - who does that belong to?
+    cv.ellipse(1600, 560, 180, 150, (208, 172, 116))
+    cv.ellipse(1660, 520, 120, 100, FUR)
+    cv.ellipse(1560, 610, 110, 80, (216, 182, 128))
+    for i in range(6):
+        cv.tuft(1520 + i * 45, 640 + (i % 2) * 30, 30, 2.2 + 0.3 * i, FUR, 5)
+
     def rotpoly(cx, cy, ln, th, ang, col):
         dx, dy = math.cos(ang), math.sin(ang)
         px, py = -dy, dx
@@ -462,8 +469,11 @@ def scene(cv):
             y = HY + 80 - int(math.sin(i / 13 * 1.2) * 14)
             cv.blend(int(x), int(y), (158, 116, 98), 0.9)
             cv.blend(int(x), int(y + 3), (158, 116, 98), 0.9)
-    # a single fluff tuft stuck to its cheek (it lies even about this)
-    cv.tuft(HX + 120, HY + 90, 26, 2.4, FUR, 4)
+    # a puff of sofa stuffing still stuck to the corner of its mouth - it lies even about this
+    cv.ellipse(HX + 128, HY + 86, 30, 24, STUFF)
+    cv.ellipse(HX + 140, HY + 76, 15, 11, (252, 248, 238))
+    cv.ellipse(HX + 118, HY + 100, 12, 9, (228, 220, 204))
+    cv.tuft(HX + 126, HY + 108, 26, 2.4, FUR, 4)
     # second tuft stuck to its raised paw - contact evidence it pretends not to see
     cv.tuft(BX + 168, BY - 596, 30, -1.2, FUR, 4)
 
@@ -477,6 +487,16 @@ def scene(cv):
     cv.ellipse(HX - 330, HY - 175, 24, 17, (110, 100, 110))
     cv.poly([(HX - 402, HY - 136), (HX - 306, HY - 181), (HX - 306, HY - 159), (HX - 402, HY - 114)], (110, 100, 110))
 
+    # ginger paw prints stamped into the floor, sofa -> cat (the only honest witness)
+    def pawprint(px, py, ang, col):
+        dx, dy = math.cos(ang), math.sin(ang)
+        cv.ellipse(px, py, 30, 24, col)
+        for k in (-1.5, -0.5, 0.5, 1.5):
+            cv.ellipse(px + dx * 46 - dy * k * 13, py + dy * 46 + dx * k * 13, 9, 8, col)
+    pawprint(900, 1150, -0.25, CAT_D)
+    pawprint(1030, 1220, 0.20, CAT_D)
+    pawprint(760, 1240, -0.35, CAT_D)
+    pawprint(620, 1300, 0.15, CAT_D)
     # --- fluff trail of stuffing leading from the sofa straight to its paws ---
     trail = ((958, 1012), (905, 1046), (848, 1070), (795, 1040), (742, 1068), (700, 1042), (668, 1076),
              (725, 1108), (785, 1146), (860, 1180))
