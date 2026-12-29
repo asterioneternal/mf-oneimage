@@ -455,6 +455,25 @@ def scene(cv):
             cv.blend(int(x), int(y + 3), (158, 116, 98), 0.9)
     # a single fluff tuft stuck to its cheek (it lies even about this)
     cv.tuft(HX + 120, HY + 90, 26, 2.4, FUR, 4)
+    # second tuft stuck to its raised paw - contact evidence it pretends not to see
+    cv.tuft(BX + 168, BY - 596, 30, -1.2, FUR, 4)
+
+    # --- whistling-innocent music notes floating above its head ---
+    for (nx, ny, s) in ((HX + 235, HY - 210, 1.0), (HX + 320, HY - 290, 1.15), (HX + 395, HY - 165, 0.9)):
+        cv.ellipse(nx - 18 * s, ny + 26 * s, 20 * s, 14 * s, (96, 86, 96))
+        cv.rect(nx, ny - 34 * s, nx + 6 * s, ny + 26 * s, (96, 86, 96))
+        cv.poly([(nx + 6 * s, ny - 34 * s), (nx + 40 * s, ny - 52 * s), (nx + 40 * s, ny - 30 * s), (nx + 6 * s, ny - 16 * s)], (96, 86, 96))
+    # eighth-note pair (beamed) nearer the ear
+    cv.ellipse(HX + 210, HY - 320, 16, 11, (110, 100, 110))
+    cv.ellipse(HX + 280, HY - 350, 16, 11, (110, 100, 110))
+    cv.poly([(HX + 222, HY - 324), (HX + 292, HY - 354), (HX + 292, HY - 338), (HX + 222, HY - 308)], (110, 100, 110))
+
+    # --- fluff trail of stuffing leading from the sofa straight to its paws ---
+    trail = ((958, 1012), (905, 1046), (848, 1070), (795, 1040), (742, 1068), (700, 1042), (668, 1076))
+    for i, (tx, ty) in enumerate(trail):
+        r = 9 + (i % 3) * 4
+        cv.ellipse(tx, ty, r, r - 3, STUFF)
+        cv.ellipse(tx + r // 3, ty - r // 3, r // 2, r // 2 - 2, (228, 220, 204))
 
     # soft shadows
     cv.shadow(BX - 10, BY + 14, 260, 42, 0.30)
